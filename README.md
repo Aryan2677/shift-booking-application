@@ -27,23 +27,45 @@ A React Native application for managing work shifts. Users can view their booked
 
 ### My Shifts Screen
 
-#### Android
+<table>
+<tr>
+<td width="50%">
+  
+**Android**
 
-![My Shifts - Android](./src/assets/screenshots/my_shifts_android.png)
+<img src="./src/assets/screenshots/my_shifts_android.png" alt="My Shifts - Android" width="100%"/>
 
-#### iOS
+</td>
+<td width="50%">
+  
+**iOS**
 
-![My Shifts - iOS](./src/assets/screenshots/my_shifts_ios.png)
+<img src="./src/assets/screenshots/my_shifts_ios.png" alt="My Shifts - iOS" width="100%"/>
+
+</td>
+</tr>
+</table>
 
 ### Available Shifts Screen
 
-#### Android
+<table>
+<tr>
+<td width="50%">
+  
+**Android**
 
-![Available Shifts - Android](./src/assets/screenshots/avail_shifts_android.png)
+<img src="./src/assets/screenshots/avail_shifts_android.png" alt="Available Shifts - Android" width="100%"/>
 
-#### iOS
+</td>
+<td width="50%">
+  
+**iOS**
 
-![Available Shifts - iOS](./src/assets/screenshots/avail_shifts_ios.png)
+<img src="./src/assets/screenshots/avail_shifts_ios.png" alt="Available Shifts - iOS" width="100%"/>
+
+</td>
+</tr>
+</table>
 
 ## Prerequisites
 
