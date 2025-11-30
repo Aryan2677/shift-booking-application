@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+android/app/build/
+android/build/
+ios/build/
+ios/Pods/
+
+# Generated files
+*.log
+*.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+

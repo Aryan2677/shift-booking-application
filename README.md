@@ -1,97 +1,243 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Shift Booking App
 
-# Getting Started
+A React Native application for managing work shifts. Users can view their booked shifts, browse available shifts, filter by city, and book or cancel shifts with real-time overlap detection.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+### My Shifts Screen
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- View all booked shifts grouped by date (Today, Tomorrow, or specific dates)
+- Cancel booked shifts (only future shifts can be cancelled)
+- See shift count and total hours per day
+- Pull-to-refresh functionality
+- Empty state when no shifts are booked
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Available Shifts Screen
 
-```sh
-# Using npm
+- Browse all available shifts from now onwards
+- Filter shifts by city (Helsinki, Tampere, Turku) with shift counts
+- View shifts grouped by date
+- Book available shifts
+- Cancel booked shifts
+- Automatic overlap detection - shifts overlapping with booked shifts are disabled
+- Status indicators: "Booked" (gray) and "Overlapping" (red)
+- Loading states during booking/cancelling operations
+
+## Screenshots
+
+### My Shifts Screen
+
+#### Android
+
+![My Shifts - Android](./src/assets/screenshots/my_shifts_android.png)
+
+#### iOS
+
+![My Shifts - iOS](./src/assets/screenshots/my_shifts_ios.png)
+
+### Available Shifts Screen
+
+#### Android
+
+![Available Shifts - Android](./src/assets/screenshots/avail_shifts_android.png)
+
+#### iOS
+
+![Available Shifts - iOS](./src/assets/screenshots/avail_shifts_ios.png)
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (>= 20)
+- **npm** or **yarn**
+- **React Native development environment** set up:
+  - For **Android**: Android Studio, JDK, Android SDK
+  - For **iOS** (macOS only): Xcode, CocoaPods
+- **API Server** running on `http://localhost:8080`
+
+## Installation
+
+1. **Clone the repository** navigate to the project directory
+
+2. **Install dependencies:**
+
+   ```bash
+   npm install
+   ```
+
+3. **Install iOS dependencies** (iOS only):
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+## API Setup
+
+The app requires a backend API server to be running. The API should be available at:
+
+- **Android Emulator**: `http://10.0.2.2:8080`
+- **iOS Simulator**: `http://localhost:8080`
+- **Physical Device**: Your computer's IP address (e.g., `http://192.168.x.x:8080`)
+
+### API Endpoints
+
+The app uses the following endpoints:
+
+- `GET /shifts` - Get all shifts
+- `GET /shifts/:id` - Get a specific shift
+- `POST /shifts/:id/book` - Book a shift
+- `POST /shifts/:id/cancel` - Cancel a booked shift
+
+### Starting the API Server
+
+Make sure your API server is running before starting the app. The server should be accessible at the URLs mentioned above.
+
+## Running the App
+
+### Step 1: Start Metro Bundler
+
+In the project root directory, run:
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+Or with cache reset:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+npm start -- --reset-cache
+```
 
-### Android
+### Step 2: Run on Android
 
-```sh
-# Using npm
+Open a new terminal and run:
+
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+**Note**: For Android emulator, the API base URL is automatically set to `http://10.0.2.2:8080`
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### Step 3: Run on iOS
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Open a new terminal and run:
 
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**Note**: For iOS simulator, the API base URL is automatically set to `http://localhost:8080`
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Project Structure
 
-## Step 3: Modify your app
+```
+src/
+├── assets/
+│   └── screenshots/          # App screenshots
+├── components/               # Reusable UI components
+│   ├── AvailableShiftItem/   # Shift item for available shifts
+│   ├── Button/               # Reusable button component
+│   ├── CityFilter/           # City filter component
+│   ├── Header/               # Screen header
+│   ├── ShiftGroup/           # Date-grouped shifts container
+│   └── ShiftItem/            # Shift item for my shifts
+├── constants/                # App constants
+│   ├── colors.ts            # Color palette
+│   ├── screenNames.ts       # Screen name constants
+│   ├── strings.ts           # String constants
+│   └── typography.ts        # Typography styles
+├── hooks/                    # Custom React hooks
+│   ├── useAvailableShifts.ts # Hook for available shifts
+│   └── useShifts.ts         # Hook for my shifts
+├── navigation/               # Navigation setup
+│   ├── BottomTabNavigator.tsx
+│   └── CustomTabs/          # Custom tab bar
+├── screens/                  # Screen components
+│   ├── AvailableShiftsScreen/
+│   └── MyShiftsScreen/
+├── service/                  # API service layer
+│   ├── API_USAGE_GUIDE.md   # API documentation
+│   ├── shiftsApi.ts         # Shift API calls
+│   └── utils/
+│       └── httpClient.ts    # HTTP client utilities
+├── types/                    # TypeScript type definitions
+│   └── shift.ts
+└── utils/                    # Utility functions
+    ├── dateUtils.ts         # Date/time utilities
+    └── shiftUtils.ts        # Shift-related utilities
+```
 
-Now that you have successfully run the app, let's make changes!
+## Technologies Used
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- **React Native** (0.82.1)
+- **TypeScript**
+- **React Navigation** - Bottom tab navigation
+- **React Native Reanimated** - Animations
+- **React Native Safe Area Context** - Safe area handling
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Key Features Implementation
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### State Management
 
-## Congratulations! :tada:
+- Custom hooks (`useShifts`, `useAvailableShifts`) for clean state management
+- API as single source of truth (no optimistic updates)
+- Proper loading and error states
 
-You've successfully run and modified your React Native App. :partying_face:
+### Overlap Detection
 
-### Now what?
+- Automatically detects shifts that overlap with booked shifts
+- Prevents booking overlapping shifts
+- Visual indicators for overlapping shifts
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### City Filtering
 
-# Troubleshooting
+- Filter shifts by city (Helsinki, Tampere, Turku)
+- Shows shift count per city
+- Toggle filter on/off
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Date Grouping
 
-# Learn More
+- Groups shifts by date (Today, Tomorrow, or formatted date)
+- Shows shift count and total hours per day
+- Sorted chronologically
 
-To learn more about React Native, take a look at the following resources:
+## Troubleshooting
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Network Request Failed
+
+If you see "Network request failed" errors:
+
+1. **Check API server is running** - Ensure the API server is running on port 8080
+2. **Android Emulator**: Use `http://10.0.2.2:8080` (automatically configured)
+3. **iOS Simulator**: Use `http://localhost:8080` (automatically configured)
+4. **Physical Device**: Update the base URL in `src/service/utils/httpClient.ts` to your computer's IP address
+
+### Metro Bundler Issues
+
+If Metro bundler has issues:
+
+```bash
+npm start -- --reset-cache
+```
+
+### iOS Build Issues
+
+If you encounter iOS build issues:
+
+```bash
+cd ios
+pod install
+cd ..
+npm run ios
+```
+
+### Android Build Issues
+
+If you encounter Android build issues:
+
+```bash
+cd android
+./gradlew clean
+cd ..
+npm run android
+```
